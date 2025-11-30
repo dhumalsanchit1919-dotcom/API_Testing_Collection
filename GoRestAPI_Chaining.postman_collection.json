@@ -1,0 +1,232 @@
+{
+	"info": {
+		"_postman_id": "7018d68f-656d-470f-a138-0950bcf369d9",
+		"name": "GoRestAPI_Chaining",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40581788",
+		"_collection_link": "https://ekuber-6632.postman.co/workspace/5e5b0765-6fde-4b9a-9dcc-a81548f4a5bf/collection/40581788-7018d68f-656d-470f-a138-0950bcf369d9?action=share&source=collection_link&creator=40581788"
+	},
+	"item": [
+		{
+			"name": "CreateUser",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"///env variable\r",
+							"var jsonData= JSON.parse(responseBody);\r",
+							"pm.environment.set(\"userid\", jsonData.id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"///random String .\r",
+							"\r",
+							"var random = Math.random().toString(30).substring(2);\r",
+							"var userEmail = \"Jim\" + random +\"@gmail.com\";\r",
+							"var userName = \"Jim\" + random ;\r",
+							"\r",
+							"pm.collectionVariables.set(\"userEmail\" , userEmail);\r",
+							"pm.collectionVariables.set(\"userName\" , userName);\r",
+							"\r",
+							"console.log(userEmail);\r",
+							"console.log(userName);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"name\":  \"{{userName}}\",\r\n        \"email\": \"{{userEmail}}\",\r\n        \"gender\": \"male\",\r\n        \"status\": \"inactive\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{goRestURl}}",
+					"host": [
+						"{{goRestURl}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetUserDetails",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//verify status code\r",
+							"pm.test(\"verify status code is one of\", () =>\r",
+							"    {\r",
+							"      pm.expect(pm.response.code).to.be.oneOf([200,201]);\r",
+							"    });\r",
+							"\r",
+							"///varify data\r",
+							"var jsonData = pm.response.json();\r",
+							"pm.test(\"verify user details\"  , () =>\r",
+							"{\r",
+							"pm.expect(jsonData.id).to.eql(pm.environment.get(\"userid\"));\r",
+							"pm.expect(jsonData.email).to.eql(pm.collectionVariables.get(\"userEmail\"));\r",
+							"pm.expect(jsonData.name).to.eql(pm.collectionVariables.get(\"userName\"));\r",
+							"\r",
+							"});\r",
+							"\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{goRestURl}}/{{userid}}",
+					"host": [
+						"{{goRestURl}}"
+					],
+					"path": [
+						"{{userid}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateUserDetails",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"name\":  \"KingDon\",\r\n        \"email\": \"don123123@gmail.com\",\r\n        \"gender\": \"male\",\r\n        \"status\": \"active\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{goRestURl}}/{{userid}}",
+					"host": [
+						"{{goRestURl}}"
+					],
+					"path": [
+						"{{userid}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deleteUser",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.environment.unset(\"userid\");\r",
+							"pm.collectionVariables.unset(\"userEmail\");\r",
+							"pm.collectionVariables.unset(\"userName\");"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{goRestURl}}/{{userid}}",
+					"host": [
+						"{{goRestURl}}"
+					],
+					"path": [
+						"{{userid}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "5affa2f3e0302be6621d14ed772fcf99c88522065bb312d4d69ed076a3336a05",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "userEmail",
+			"value": ""
+		},
+		{
+			"key": "userName",
+			"value": ""
+		}
+	]
+}

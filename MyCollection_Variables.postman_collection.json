@@ -1,0 +1,241 @@
+{
+	"info": {
+		"_postman_id": "ed9c8179-2499-4a97-b0ab-ce121a1f73ca",
+		"name": "MyCollection_Variables",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40581788",
+		"_collection_link": "https://ekuber-6632.postman.co/workspace/5e5b0765-6fde-4b9a-9dcc-a81548f4a5bf/collection/40581788-ed9c8179-2499-4a97-b0ab-ce121a1f73ca?action=share&source=collection_link&creator=40581788"
+	},
+	"item": [
+		{
+			"name": "PostRequest",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// env variable \r",
+							" var jsonData =   JSON.parse(responseBody);\r",
+							" pm.environment.set(\"id\", jsonData.id);\r",
+							" console.log(jsonData.id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n        \"name\": \"Krishna\",\r\n        \"location\": \"India\",\r\n        \"Courses\": [\r\n            \"SQL\",\r\n            \"Java\"\r\n        ]\r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url_global}}/students",
+					"host": [
+						"{{url_global}}"
+					],
+					"path": [
+						"students"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetReuest",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"///local variable\r",
+							"pm.variables.set(\"url_local\" , \"http://localhost:3000\");\r",
+							"\r",
+							"//global variable\r",
+							"pm.globals.set(\"url_global_pre\",\"http://localhost:3000\");\r",
+							"pm.globals.set(\"data\",1);\r",
+							"\r",
+							"//collection variable\r",
+							"pm.collectionVariables.set(\"url_collection_pre\",\"http://localhost:3000\");\r",
+							"\r",
+							"//env variable\r",
+							"pm.environment.set(\"url_env_pre\",\"http://localhost:3000\");"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(pm.variables.get(\"url_local\"));\r",
+							"console.log(pm.globals.get(\"data\"));\r",
+							"\r",
+							"\r",
+							"\r",
+							"\r",
+							"//global variable\r",
+							"pm.globals.unset(\"url_global_pre\");\r",
+							"\r",
+							"//collection variable\r",
+							"pm.collectionVariables.unset(\"url_collection_pre\");\r",
+							"\r",
+							"//env variable\r",
+							"pm.environment.unset(\"url_env_pre\");"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url_local}}/students?id={{id}}",
+					"host": [
+						"{{url_local}}"
+					],
+					"path": [
+						"students"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "{{id}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "putRequest",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n        \"name\": \"Krishna1\",\r\n        \"location\": \"India\",\r\n        \"Courses\": [\r\n            \"Math\",\r\n            \"English\"\r\n        ]\r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url_global}}/students/{{id}}",
+					"host": [
+						"{{url_global}}"
+					],
+					"path": [
+						"students",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PatchRequest",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n        \"name\": \"SanchitPooja\"\r\n    }\r\n    ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url_global}}/students/{{id}}",
+					"host": [
+						"{{url_global}}"
+					],
+					"path": [
+						"students",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete Reuest",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n        \"name\": \"Sanchit\",\r\n        \"location\": \"India\",\r\n        \"Courses\": [\r\n            \"SQL\",\r\n            \"Java\"\r\n        ]\r\n    }"
+				},
+				"url": {
+					"raw": "{{url_global}}/students/{{id}}",
+					"host": [
+						"{{url_global}}"
+					],
+					"path": [
+						"students",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url_collection",
+			"value": ""
+		}
+	]
+}
